@@ -25,3 +25,17 @@ function toggleUser() {
     userImage.src = users[curId].image;
     userName.innerText = users[curId].name;
 }
+function randomUser() {
+    //https://randomuser.me/api
+    fetch("https://randomuser.me/api")
+        .then(response => response.json())
+        .then(data => {
+            const user = data.results[0];
+            const userImage = document.getElementById("user-image");
+            const userName = document.getElementById("user-name");
+            const userGender = document.getElementById("user-gender");
+            userImage.src = user.picture.large;
+            userName.innerText = `${user.name.first} ${user.name.last}`;
+            userGender.innerText = user.gender;
+        });
+}
